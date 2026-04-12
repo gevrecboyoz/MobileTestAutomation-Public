@@ -47,6 +47,7 @@ jobs:
 
       - name: AI Test Analysis
         if: always()
+        continue-on-error: true
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
