@@ -1,0 +1,21 @@
+{
+  "validUser": {
+    "name": "Test User",
+    "email": "testuser@migrosone.com",
+    "password": "Test@1234"
+  },
+  "wrongCredentials": {
+    "email": "ghost@notmigrosone.com",
+    "password": "WrongPass999"
+  },
+  "invalidEmail": {
+    "email": "notanemail"
+  },
+  "emptyFieldTest": {
+    "email": "test@migrosone.com",
+    "password": "SomePassword123"
+  },
+  "wrongPassword": {
+    "password": "WrongPassword_MigrosOne_XYZ"
+  }
+}
