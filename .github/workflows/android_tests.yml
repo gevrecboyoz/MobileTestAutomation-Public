@@ -44,3 +44,11 @@ jobs:
           name: test-results
           path: app/build/outputs/androidTest-results/
           retention-days: 30
+
+      - name: AI Test Analysis
+        if: always()
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          pip install anthropic
+          python scripts/ai_analyzer.py

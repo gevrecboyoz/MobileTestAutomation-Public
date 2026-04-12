@@ -1,16 +1,19 @@
-# MobileTestAutomation — UI Test Framework
+# MobileTestAutomation — AI Destekli UI Test Automation Framework - MigrosOne
 
 **TR** | [EN](#english)
 
 ---
-Baturay ÇAĞLASIN 
-Her hakkı saklıdır. 
+Baturay ÇAĞLASIN
+Her hakkı saklıdır.
+
+---
 
 ## Türkçe
 
 ### Proje Nedir?
-Kotlin + Jetpack Compose ile yazılmış Android uygulaması için
+Kotlin + Jetpack Compose ile yazılmış MigrosOne Android uygulaması için
 Compose UI Test framework'ü. Kullanıcı kayıt ve giriş akışlarını test eder.
+CI/CD pipeline'ına entegre Claude API ile test sonuçları otomatik analiz edilir.
 
 ### Teknolojiler
 - **Dil:** Kotlin
@@ -19,6 +22,7 @@ Compose UI Test framework'ü. Kullanıcı kayıt ve giriş akışlarını test e
 - **Raporlama:** JUnit HTML + Allure
 - **CI/CD:** GitHub Actions
 - **Test Verisi:** JSON (TestDataReader) + UUID tabanlı dinamik data (TestDataFactory)
+- **AI Entegrasyonu:** Claude API — test sonuçlarını otomatik analiz eder, kök neden raporu üretir
 
 ### Proje Yapısı
 
@@ -39,8 +43,18 @@ Compose UI Test framework'ü. Kullanıcı kayıt ve giriş akışlarını test e
 **testRunner/**
 - `AllTestsSuite.kt` → Tüm testleri tek seferde koşar
 
+**scripts/**
+- `ai_analyzer.py` → Claude API ile test sonuç analizi
 
+### Tespit Edilen Defect'ler
+| ID | Ekran | Sorun | Durum |
+|---|---|---|---|
+| DEFECT-001 | SignUpScreen | Boş alan validasyonu yok | Open |
+| DEFECT-002 | SignUpScreen | Email format validasyonu yok | Open |
 
+> İlgili testler `@Ignore` ile işaretlenmiştir. Bug fix sonrası aktifleştirilecek.
+
+---
 
 ### Testleri Çalıştırma
 
@@ -58,11 +72,9 @@ Compose UI Test framework'ü. Kullanıcı kayıt ve giriş akışlarını test e
 
 #### JUnit HTML Raporu
 Testler koştuktan sonra otomatik üretilir:
-
-```bash
+```
 app/build/reports/androidTests/connected/debug/index.html
 ```
-
 Dosyayı browser'da aç.
 
 #### Allure Raporu
@@ -86,15 +98,44 @@ allure generate app/build/outputs/androidTest-results/connected/debug/ \
 
 ### Fail Durumunda Screenshot
 Test fail olduğunda screenshot otomatik alınır:
-
-```bash
+```
 /sdcard/Android/data/com.migrosone.mobiletestautomation/files/screenshots/
 ```
+Android Studio'dan görmek için:
+```
+View → Tool Windows → Device Explorer → sdcard/Android/data/...
+```
+
+---
+
+### AI Test Analizi
+Her CI koşumundan sonra Claude API otomatik devreye girer:
+- Fail olan testleri analiz eder
+- Kök neden raporu üretir
+- Çözüm önerileri sunar
+- GitHub Actions log'larında görüntülenir
+
+Script: `scripts/ai_analyzer.py`
+
+---
+
+### CI/CD
+Her `push` ve `pull_request`'te GitHub Actions otomatik çalışır.
+Repo → **Actions** sekmesinden takip edilebilir.
+
+Pipeline adımları:
+1. Java 17 kurulumu
+2. Emulator başlatma
+3. UI testleri koşma
+4. Test sonuçlarını artifact olarak yükleme
+5. **Claude API ile AI analizi**
 
 ---
 ---
 
 ## English <a name="english"></a>
+
+# MobileTestAutomation — AI-Powered UI Test Automation Framework - MigrosOne
 
 **TR** | [EN](#english)
 
@@ -102,9 +143,12 @@ Test fail olduğunda screenshot otomatik alınır:
 Baturay ÇAĞLASIN
 All rights reserved.
 
+---
+
 ### What is this project?
-UI test framework for an Android app built with Kotlin + Jetpack Compose.
+UI test automation framework for an MigrosOne Android app built with Kotlin + Jetpack Compose.
 Tests cover user registration and login flows.
+Claude API is integrated into the CI/CD pipeline to automatically analyze test results.
 
 ### Tech Stack
 - **Language:** Kotlin
@@ -113,6 +157,7 @@ Tests cover user registration and login flows.
 - **Reporting:** JUnit HTML + Allure
 - **CI/CD:** GitHub Actions
 - **Test Data:** JSON (TestDataReader) + UUID-based dynamic data (TestDataFactory)
+- **AI Integration:** Claude API — automatically analyzes test results and generates root cause reports
 
 ### Project Structure
 
@@ -133,6 +178,19 @@ Tests cover user registration and login flows.
 **testRunner/**
 - `AllTestsSuite.kt` → Runs all tests at once
 
+**scripts/**
+- `ai_analyzer.py` → Test result analysis via Claude API
+
+### Known Defects
+| ID | Screen | Issue | Status |
+|---|---|---|---|
+| DEFECT-001 | SignUpScreen | No empty field validation | Open |
+| DEFECT-002 | SignUpScreen | No email format validation | Open |
+
+> Related tests are marked with `@Ignore` and will be activated after bug fix.
+
+---
+
 ### Running Tests
 
 #### All tests (terminal)
@@ -149,7 +207,7 @@ Tests cover user registration and login flows.
 
 #### JUnit HTML Report
 Generated automatically after test run:
-```bash
+```
 app/build/reports/androidTests/connected/debug/index.html
 ```
 Open in browser.
@@ -175,11 +233,30 @@ allure generate app/build/outputs/androidTest-results/connected/debug/ \
 
 ### Screenshot on Failure
 Screenshots are captured automatically on test failure:
-```bash
+```
 /sdcard/Android/data/com.migrosone.mobiletestautomation/files/screenshots/
 ```
 
+---
+
+### AI Test Analysis
+After every CI run, Claude API automatically:
+- Analyzes failed tests
+- Generates root cause reports
+- Suggests fixes
+- Results visible in GitHub Actions logs
+
+Script: `scripts/ai_analyzer.py`
+
+---
 
 ### CI/CD
 GitHub Actions runs automatically on every `push` and `pull_request`.
 Monitor from repo → **Actions** tab.
+
+Pipeline steps:
+1. Java 17 setup
+2. Emulator launch
+3. Run UI tests
+4. Upload test results as artifact
+5. **AI analysis via Claude API**
